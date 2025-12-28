@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kawaii Sticker Generator</title>
+</head>
+<body>
+  <h2>🎀 Kawaii Sticker Generator</h2>
+
+  <input type="file" id="file" />
+  <br><br>
+
+  <label>Level Kawaii</label>
+  <input type="range" min="1" max="5" value="3" id="level">
+  <span id="lvl">3</span>
+
+  <br><br>
+  <button onclick="generate()">Generate</button>
+
+  <br><br>
+  <img id="result" width="300"/>
+
+  <script>
+    const slider = document.getElementById("level");
+    const lvl = document.getElementById("lvl");
+    slider.oninput = () => lvl.innerText = slider.value;
+
+    async function generate() {
+      const file = document.getElementById("file").files[0];
+      if (!file) return alert("Upload gambar dulu");
+
+      const form = new FormData();
+      form.append("file", file);
+
+      const res = await fetch(
+        "https://YOUR-AI-API/generate?kawaii_level=" + slider.value,
+        { method: "POST", body: form }
+      );
+
+      const blob = await res.blob();
+      document.getElementById("result").src = URL.createObjectURL(blob);
+    }
+  </script>
+</body>
+</html>
